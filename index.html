@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SATRIA KENZO EXPRESS</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:#1a6fb0;font-family:Arial,sans-serif;overflow:hidden;touch-action:none;user-select:none}
+#game{position:relative;width:100vw;height:100vh;background:linear-gradient(#87CEEB 0%, #2e9bd6 45%, #8b5a2b 46%, #6b4423 100%);overflow:hidden}
+#sea{position:absolute;left:0;top:48%;width:100%;height:52%;background:#a67c4a;overflow:hidden}
+.wave{position:absolute;width:120px;height:8px;background:rgba(255,255,255,.6);border-radius:10px;animation:wave 1s linear infinite}
+@keyframes wave{from{transform:translateX(100vw)}to{transform:translateX(-150px)}}
+#boat{position:absolute;width:190px;height:70px;left:50%;top:62%;transform:translate(-50%,-50%);transition:left .1s;z-index:5}
+.boat-body{position:absolute;width:190px;height:42px;background:#fff;border-bottom:8px solid #0a2a7a;border-radius:8px 30px 12px 12px;top:18px}
+.boat-body:before{content:'';position:absolute;left:0;top:-4px;width:28px;height:46px;background:#ff7b00;border-radius:10px 0 0 10px}
+.boat-cabin{position:absolute;width:110px;height:32px;background:#fff;top:-12px;left:35px;border-radius:6px;border:2px solid #ddd}
+.boat-cabin:before{content:'';position:absolute;left:5px;top:6px;width:95px;height:14px;background:#222;border-radius:3px}
+#beacon{position:absolute;width:14px;height:14px;background:#ffcc00;border-radius:50%;top:-26px;left:82px;box-shadow:0 0 12px #ffcc00;animation:blink .6s infinite}
+@keyframes blink{0%,50%{opacity:1}51%,100%{opacity:.2}}
+.boat-name{position:absolute;font-size:9px;font-weight:900;color:#d4a017;top:20px;left:45px;letter-spacing:.5px}
+.engine{position:absolute;width:10px;height:18px;background:#111;bottom:-10px;border-radius:2px}
+#hud{position:absolute;top:8px;left:10px;right:10px;display:flex;justify-content:space-between;color:#fff;font-weight:900;text-shadow:1px 1px 2px #000;z-index:10;font-size:14px}
+#scoreBox{background:rgba(0,0,0,.5);padding:6px 10px;border-radius:10px}
+.obstacle{position:absolute;width:42px;height:22px;background:#5b3a1a;border-radius:6px;z-index:4}
+.obstacle:before{content:'🛶';position:absolute;font-size:22px;top:-4px;left:8px}
+#controls{position:absolute;bottom:0;left:0;right:0;height:210px;display:flex;justify-content:space-between;align-items:flex-end;padding:12px 16px 18px;z-index:20}
+#wheelWrap{position:relative;width:150px;height:150px}
+#wheel{width:150px;height:150px;border-radius:50%;background:#222;border:10px solid #444;position:relative;touch-action:none}
+#wheel:before{content:'';position:absolute;left:50%;top:6px;width:8px;height:130px;background:#888;transform:translateX(-50%);border-radius:4px}
+#wheel:after{content:'';position:absolute;top:50%;left:6px;width:130px;height:8px;background:#888;transform:translateY(-50%);border-radius:4px}
+#horn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;background:#e60000;border:4px solid #fff;border-radius:50%;color:#fff;font-weight:900;font-size:12px;z-index:2;box-shadow:0 4px 0 #900;display:flex;align-items:center;justify-content:center}
+#horn:active{transform:translate(-50%,-50%) scale(.9)}
+#throttleWrap{width:70px;height:160px;background:rgba(0,0,0,.4);border-radius:20px;position:relative;padding:10px}
+#throttleTrack{width:100%;height:100%;background:#333;border-radius:15px;position:relative}
+#throttle{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:54px;height:38px;background:#ff7b00;border-radius:8px;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:11px;touch-action:none}
+#gasLabel{text-align:center;color:#fff;font-size:11px;font-weight:900;margin-top:4px}
+#startScreen{position:absolute;inset:0;background:rgba(0,0,0,.7);z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px}
+#startBtn{background:#ff7b00;color:#fff;border:none;padding:14px 30px;font-size:18px;font-weight:900;border-radius:12px;margin-top:16px}
+#gameOver{position:absolute;inset:0;background:rgba(0,0,0,.75);z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center}
+</style>
+</head>
+<body>
+<div id="game">
+  <div id="hud"><div id="scoreBox">SCORE: <span id="score">0</span> | JARAK: <span id="dist">0</span>m</div><div id="scoreBox">KARIMUN ➡️ KANDIS | 12.00 SIANG</div></div>
+  <div id="sea"></div>
+  <div id="boat">
+    <div id="beacon"></div>
+    <div class="boat-cabin"></div>
+    <div class="boat-body"><span class="boat-name">SATRIA KENZO EXPRESS</span></div>
+    <div class="engine" style="left:18px"></div><div class="engine" style="left:38px"></div><div class="engine" style="left:58px"></div><div class="engine" style="left:78px"></div>
+  </div>
+  <div id="controls">
+    <div id="wheelWrap"><div id="wheel"><div id="horn">HORN<br>TOT!</div></div><div style="text-align:center;color:#fff;font-size:11px;font-weight:900;margin-top:6px">PUTER SETIRNYA</div></div>
+    <div><div id="throttleWrap"><div id="throttleTrack"><div id="throttle">GAS</div></div></div><div id="gasLabel">TARIK N
